@@ -1,0 +1,297 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html
+{
+    scroll-behavior: smooth; /* indica como o movimento de scroll vai se comportar*/
+}
+
+:root  /*indica a raiz do arquivo css*/
+{
+    --primaria: #4f46e5; /*Isso será tratado como se fosse uma variável*/
+    --secundaria: #7c3aed;
+    --escuro: #0f172a;
+    --maisEscuro: #0a0f1c;
+    --claro: #e2e8f0;
+    --vidro: rgb(255, 255, 255, 0.1);
+}
+
+body
+{
+    background-color: var(--escuro);
+    color: var(--claro);
+}
+
+.navegacao
+{
+    position: fixed;
+    top: 0;
+    padding: 1.5rem; /*espaçamento interno*/
+    background: rgb(15, 23, 42, 0.8);
+    width: 100%;
+    z-index: 100; /*define qual elemento na página vai ficar na frente de outro elemento*/
+}
+
+.menu
+{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 3rem;
+}
+.menu-link{
+    text-decoration: none;
+    color: var(--claro);
+    position: relative;
+    padding: 0.5rem;
+}
+
+/*Fazendo a animação sobre do underline nos links do menu quando o mouse estiver sobre*/
+
+.menu-link::after
+{
+    content: ''; /*Adiciona um texto depois de cada descrição do conteúdo do link*/
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(99deg, var(--primaria), var(--secundaria));
+    transition: width 0.5s ease;
+}
+
+.menu-link:hover::after
+{
+    width: 100%;
+}
+
+.cabecalho
+{
+    min-height: 100vh; 
+    display: flex;
+    /*para centralizar o conteúdo, alianhando tanto na vertical tanto na horizontal*/
+    justify-content: center;
+    align-items: center;
+    /*Indica a direção que os items da div ficarão, sendo os valores column(onde ficarão um debaixo do outro) e row(em linhaum do lado do outro)*/
+    flex-direction: column;
+}
+
+.foto-perfil
+{
+    width: 200px;
+    height: 200px;
+    box-shadow: 0, 0, 20px rgb(79, 70, 229, 0.3);
+    border-radius: 50%;
+    border: 4px solid var(--vidro);
+    animation: flow 5s ease-in-out infinite;
+}
+
+h1
+{
+    font-size: 3rem;
+    color: var(--primaria);
+    font-weight: bold;
+    margin: 20px;
+}
+.cab-subtitulo
+{
+    font-size: 2rem;
+    color: var(--claro);
+}
+
+.sobre
+{
+        padding: 6rem 2rem; /*O primeiro valor indica o espaçamento de cima e embaixo, enquanto o segundo refere-se ao espaçamento das laterais*/
+}
+
+.sobre-titulo
+{
+    font-size: 3rem;
+    color: var(--claro);
+    text-align: center;
+}
+
+.box-sobre
+{
+    padding: 2rem;
+    max-width: 800px; /*Indica o tamanho maximo que uma div pode ocupar na página*/
+    margin: 0 auto; /*Usado para alinhar algo para o centro, deixando as partes de cima e embaixo com uma margem conforme queira, enquanto a dos lados no automatico, o que faz com que haja o centralizado*/
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background-color: rgba(89, 86, 86, 0.5);
+}
+
+.desc-sobre
+{
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.projetos
+{
+    padding: 6rem 2rem;
+}
+
+.titulo-projeto
+{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.projeto-musicweb:hover
+{
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    transform: translateY(-10px) scale(1.03); /*gera uma animação onde o projeto se desloca um pouco para cima e aumenta levemente o tamanho*/
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.box-projetos
+{
+    display: grid; /*orgazina a div no formato de grade, em linhas e colunas*/
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    /*      |                 |         |
+            V                 V         V
+    gerar colunas na div    faz com todas
+    
+    */
+    gap: 2rem; 
+    max-width: 1200px;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projeto-musicweb
+{
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--vidro);
+    overflow: hidden;
+}
+
+.img-projeto
+{
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.info-projeto
+{
+    margin-bottom: 5px;
+}
+
+.paragrafo-projeto
+{
+    color: rgba(226, 232, 240, 0.8);
+    line-height: 1.25rem;
+    
+}
+
+.box-textos-projetos
+{
+    padding: 1.5rem;
+}
+
+.contato
+{
+    padding: 6rem 2rem;
+
+}
+
+.contato-titulo
+{
+    text-align: center;
+    font-size: 2.rem;
+    margin-bottom: 50px;
+}
+
+.form-contato
+{
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+}
+
+.campo-form
+{
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: var(--claro);
+    border: 1px solid var(--vidro);
+    outline: none;
+}
+
+.campo-form:focus
+{
+    border-color: var(--secundaria);
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);;
+}
+
+.grupo-form
+{
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+}
+
+.btn-form
+{
+    color: var(--claro);
+    background: linear-gradient(45deg, var(--primaria), var(--secundaria));
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.5s ease;
+}
+
+.btn-form:hover
+{
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+}
+
+.particulas
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background: 
+    radial-gradient(circle at 10% 20%, var(--primaria) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, var(--secundaria) 0%, transparent 20%), var(--maisEscuro);
+}
+
+@keyframes flow /*Fazer uma animação continua*/
+{
+    0%, 100%
+    {
+        transform: translateY(0);
+    }
+
+    50%
+    {
+        transform: translateY(-20px);
+    }
+}
+

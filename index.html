@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Gustavo Portifolio</title>
+    <script src="code.js"></script>
+</head>
+<body>
+
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#sobre" class="menu-link">Sobre</a></li>
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#projetos" class="menu-link">Projetos</a></li>
+            <li><a href="#contato" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <img src="img/copia_facephoto.jpg" class="foto-perfil">
+        <h1>Gustavo de Sousa Passos</h1>
+        <p class="cab-subtitulo">Desenvolvedor Java</p>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre mim</h2>
+        <div class="box-sobre">
+            <p class="desc-sobre">Lorem ipsum dolor, sit amet consectetur adipisicing elit. A nisi temporibus corporis deleniti soluta mollitia vel maxime minus nihil illo voluptatibus inventore saepe consectetur porro, nobis eveniet quo numquam animi?</p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos"> 
+        <h2 class="titulo-projeto">Projetos</h2>
+        <div class="box-projetos"> <!--Copiar a div para adicionar mais um projeto-->
+            <div class="projeto-musicweb">
+                <img src="img/Screenshot 2026-04-11 182944.png" alt="img-musicweb" class="img-projeto">
+                <div class="box-textos-projetos">
+                    <h3 class="info-projeto">MusicWeb</h3>
+                    <p class="paragrafo-projeto">Plataforma de estudo e aprendizagem de música</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contato">
+        <h2 class="contato-titulo">Contatos</h2>
+        <form id="formulario" class="form-contato" onsubmit="enviar(event)">
+            <div class="grupo-form">
+                <input placeholder="nome" class="campo-form" id="nome">
+            </div>
+
+            <div class="grupo-form">
+                <input placeholder="email" class="campo-form"id="email">
+            </div>
+
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite sua mensagem" id="mensagem"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-form">Enviar whatsapp</button>
+        </form>
+    </section>
+</body>
+</html>
