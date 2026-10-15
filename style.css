@@ -295,3 +295,8 @@ h1
     }
 }
 
+a:link, a:visited
+{
+    color: var(--claro);
+    text-decoration: none;
+}
